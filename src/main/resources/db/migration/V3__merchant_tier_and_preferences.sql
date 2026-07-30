@@ -1,0 +1,1 @@
+-- tier and notification preferences are established in V1 for fresh installations.
