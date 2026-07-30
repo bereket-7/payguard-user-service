@@ -1,0 +1,3 @@
+create table merchant (id uuid primary key, name varchar(160) not null, tier varchar(32) not null default 'standard', email_notifications boolean not null default true, sms_notifications boolean not null default false, created_at timestamptz not null default now());
+create table app_user (id uuid primary key, merchant_id uuid references merchant(id), email varchar(320) not null unique, password_hash varchar(100) not null, failed_login_attempts integer not null default 0, locked_until timestamptz, created_at timestamptz not null default now());
+create table app_user_roles (user_id uuid references app_user(id) on delete cascade, role varchar(40) not null, primary key(user_id, role));
