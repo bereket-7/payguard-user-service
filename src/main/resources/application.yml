@@ -1,5 +1,20 @@
 spring:
-  application:
-    name: payguard-user-service
-server:
-  port: 8081
+  application: { name: payguard-user-service }
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5433/payguard_users}
+    username: ${SPRING_DATASOURCE_USERNAME:payguard}
+    password: ${SPRING_DATASOURCE_PASSWORD:payguard_secret}
+  jpa: { open-in-view: false }
+  flyway: { enabled: true }
+server: { port: 8086 }
+management:
+  endpoints.web.exposure.include: health,info,metrics,prometheus
+payguard:
+  jwt:
+    issuer: ${PAYGUARD_JWT_ISSUER:payguard-user-service}
+    secret: ${JWT_SECRET:change-this-local-development-secret-to-at-least-32-bytes}
+    expiry-seconds: ${JWT_EXPIRY_SECONDS:3600}
+    refresh-expiry-seconds: ${PAYGUARD_JWT_REFRESH_EXPIRY_SECONDS:2592000}
+  auth:
+    max-failed-attempts: ${PAYGUARD_AUTH_MAX_FAILED_ATTEMPTS:5}
+    lockout-minutes: ${PAYGUARD_AUTH_LOCKOUT_MINUTES:15}
