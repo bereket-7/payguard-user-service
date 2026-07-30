@@ -1,0 +1,1 @@
+create table refresh_token (id uuid primary key, user_id uuid not null references app_user(id), family_id uuid not null, token_hash varchar(64) not null unique, expires_at timestamptz not null, revoked_at timestamptz, created_at timestamptz not null default now()); create index refresh_token_family_idx on refresh_token(family_id);
