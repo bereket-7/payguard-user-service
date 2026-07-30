@@ -1,4 +1,5 @@
-package com.payguard.user;
+
+.springframework.boot.context.properties.ConfigurationPropertiesScanpackage com.payguard.user;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 @SpringBootApplication public class UserServiceApplication { public static void main(String[] args) { SpringApplication.run(UserServiceApplication.class, args); } }
