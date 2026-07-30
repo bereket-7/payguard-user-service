@@ -1,0 +1,1 @@
+package com.payguard.user.controller; import com.payguard.user.service.JwtKeyService; import java.util.Map; import org.springframework.web.bind.annotation.*; @RestController public class JwksController {private final JwtKeyService keys;public JwksController(JwtKeyService k){keys=k;}@GetMapping("/.well-known/jwks.json") public Map<String,Object> jwks(){return keys.publicJwks();}}
