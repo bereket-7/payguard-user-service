@@ -6,7 +6,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 public class UserProperties {
 
     private Jwt jwt = new Jwt();
-    private Auth auth = new Auth();
+    private Keycloak keycloak = new Keycloak();
     private Internal internal = new Internal();
 
     public Jwt getJwt() {
@@ -17,12 +17,12 @@ public class UserProperties {
         this.jwt = jwt;
     }
 
-    public Auth getAuth() {
-        return auth;
+    public Keycloak getKeycloak() {
+        return keycloak;
     }
 
-    public void setAuth(Auth auth) {
-        this.auth = auth;
+    public void setKeycloak(Keycloak keycloak) {
+        this.keycloak = keycloak;
     }
 
     public Internal getInternal() {
@@ -35,9 +35,7 @@ public class UserProperties {
 
     public static class Jwt {
         private String issuer;
-        private String secret;
-        private long expirySeconds;
-        private long refreshExpirySeconds;
+        private String jwkSetUri;
 
         public String getIssuer() {
             return issuer;
@@ -47,49 +45,51 @@ public class UserProperties {
             this.issuer = issuer;
         }
 
-        public String getSecret() {
-            return secret;
+        public String getJwkSetUri() {
+            return jwkSetUri;
         }
 
-        public void setSecret(String secret) {
-            this.secret = secret;
-        }
-
-        public long getExpirySeconds() {
-            return expirySeconds;
-        }
-
-        public void setExpirySeconds(long expirySeconds) {
-            this.expirySeconds = expirySeconds;
-        }
-
-        public long getRefreshExpirySeconds() {
-            return refreshExpirySeconds;
-        }
-
-        public void setRefreshExpirySeconds(long refreshExpirySeconds) {
-            this.refreshExpirySeconds = refreshExpirySeconds;
+        public void setJwkSetUri(String jwkSetUri) {
+            this.jwkSetUri = jwkSetUri;
         }
     }
 
-    public static class Auth {
-        private int maxFailedAttempts;
-        private int lockoutMinutes;
+    public static class Keycloak {
+        private String url = "http://localhost:8180";
+        private String realm = "payguard";
+        private String adminClientId = "payguard-admin";
+        private String adminClientSecret = "payguard-admin-secret-local-dev";
 
-        public int getMaxFailedAttempts() {
-            return maxFailedAttempts;
+        public String getUrl() {
+            return url;
         }
 
-        public void setMaxFailedAttempts(int maxFailedAttempts) {
-            this.maxFailedAttempts = maxFailedAttempts;
+        public void setUrl(String url) {
+            this.url = url;
         }
 
-        public int getLockoutMinutes() {
-            return lockoutMinutes;
+        public String getRealm() {
+            return realm;
         }
 
-        public void setLockoutMinutes(int lockoutMinutes) {
-            this.lockoutMinutes = lockoutMinutes;
+        public void setRealm(String realm) {
+            this.realm = realm;
+        }
+
+        public String getAdminClientId() {
+            return adminClientId;
+        }
+
+        public void setAdminClientId(String adminClientId) {
+            this.adminClientId = adminClientId;
+        }
+
+        public String getAdminClientSecret() {
+            return adminClientSecret;
+        }
+
+        public void setAdminClientSecret(String adminClientSecret) {
+            this.adminClientSecret = adminClientSecret;
         }
     }
 
