@@ -11,17 +11,12 @@ management:
   endpoints.web.exposure.include: health,info,metrics,prometheus
 payguard:
   jwt:
-    issuer: ${PAYGUARD_JWT_ISSUER:payguard-user-service}
-    secret: ${JWT_SECRET:change-this-local-development-secret-to-at-least-32-bytes}
-    # Wraps signing keys before they are persisted, so a database dump alone cannot mint tokens.
-    # Base64-encoded 256-bit key; startup fails if unset. In production this comes from the secret
-    # manager (or swap AesGcmKeyWrapper for a KMS-backed KeyWrapper to keep it off the pod).
-    key-encryption-key: ${PAYGUARD_JWT_KEY_ENCRYPTION_KEY:}
-    key-encryption-key-id: ${PAYGUARD_JWT_KEY_ENCRYPTION_KEY_ID:local-dev}
-    expiry-seconds: ${JWT_EXPIRY_SECONDS:3600}
-    refresh-expiry-seconds: ${PAYGUARD_JWT_REFRESH_EXPIRY_SECONDS:2592000}
-  auth:
-    max-failed-attempts: ${PAYGUARD_AUTH_MAX_FAILED_ATTEMPTS:5}
-    lockout-minutes: ${PAYGUARD_AUTH_LOCKOUT_MINUTES:15}
+    issuer: ${PAYGUARD_JWT_ISSUER:http://localhost:8180/realms/payguard}
+    jwk-set-uri: ${PAYGUARD_JWKS_URI:http://localhost:8180/realms/payguard/protocol/openid-connect/certs}
+  keycloak:
+    url: ${KEYCLOAK_URL:http://localhost:8180}
+    realm: ${KEYCLOAK_REALM:payguard}
+    admin-client-id: ${KEYCLOAK_ADMIN_CLIENT_ID:payguard-admin}
+    admin-client-secret: ${KEYCLOAK_ADMIN_CLIENT_SECRET:payguard-admin-secret-local-dev}
   internal:
     service-token: ${PAYGUARD_INTERNAL_SERVICE_TOKEN:}
